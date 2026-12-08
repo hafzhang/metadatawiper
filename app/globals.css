@@ -669,8 +669,16 @@ h1.h1 {
   margin-bottom: 12px;
 }
 
-h2.h2 {
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
+h2.sec-kicker {
+  font-weight: inherit;
+  line-height: inherit;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+h3.h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  letter-spacing: -0.02em;
 }
 
 .sec-sub {
@@ -714,15 +722,16 @@ h2.h2 {
   padding: 18px;
 }
 
-.card h3 {
+.card h4 {
   font-size: 14.5px;
   margin-bottom: 7px;
+  margin-top: 0;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.card h3 .tick {
+.card h4 .tick {
   width: 16px;
   height: 16px;
   border-radius: 50%;
@@ -959,3 +968,99 @@ table.formats td:first-child {
   gap: 10px 24px;
   justify-content: space-between;
 }
+
+/* ---------- pricing ---------- */
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 700px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pricing-card {
+  border: 1px solid var(--border-soft);
+  background: var(--bg-soft);
+  border-radius: 16px;
+  padding: 22px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pricing-card.is-highlight {
+  border-color: rgba(198, 242, 78, 0.32);
+  background: linear-gradient(180deg, rgba(198, 242, 78, 0.05), var(--bg-soft));
+}
+
+.pricing-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pricing-name {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-family: var(--mono);
+  margin-bottom: 6px;
+}
+
+.pricing-price {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.pricing-detail {
+  font-size: 13px;
+  color: var(--dim);
+  font-weight: 400;
+  margin-left: 3px;
+}
+
+.pricing-blurb {
+  font-size: 13.5px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.pricing-list {
+  list-style: none;
+  padding: 14px 0 2px;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pricing-list li {
+  font-size: 13px;
+  color: var(--muted);
+  padding-left: 18px;
+  position: relative;
+}
+
+.pricing-list li::before {
+  content: "✓";
+  color: var(--accent);
+  position: absolute;
+  left: 0;
+  font-size: 11px;
+}
+
+.pricing-table td:first-child {
+  font-weight: 540;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+}
+

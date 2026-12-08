@@ -10,6 +10,12 @@ const TOOLS = [
   { href: "/remove-metadata-from-video/", label: "Remove metadata from video" },
 ];
 
+const SITE = [
+  { href: "/pricing/", label: "Pricing" },
+  { href: "/about/", label: "About" },
+  { href: "/privacy/", label: "Privacy" },
+];
+
 const FORMATS = [
   { label: "JPG / JPEG", href: "/remove-exif-data/" },
   { label: "PNG", href: "/remove-exif-data/" },
@@ -39,6 +45,16 @@ export default function SiteFooter() {
             <h4>Tools</h4>
             <ul>
               {TOOLS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4>Site</h4>
+            <ul>
+              {SITE.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>{link.label}</Link>
                 </li>

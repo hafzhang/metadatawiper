@@ -108,8 +108,8 @@ export default async function ToolPageView({ params }: PageProps) {
 
         <section className="section">
           <div className="wrap prose">
-            <p className="sec-kicker">How it works</p>
-            <h2 className="h2">{page.h1}, without the guesswork</h2>
+            <h2 className="sec-kicker">How it works</h2>
+            <h3 className="h3">{page.h1}, without the guesswork</h3>
             <p>{page.intro[0]}</p>
             <p>{page.intro[1]}</p>
           </div>
@@ -118,18 +118,18 @@ export default async function ToolPageView({ params }: PageProps) {
         <section className="section">
           <div className="wrap">
             <div className="section-head">
-              <p className="sec-kicker">Details</p>
-              <h2 className="h2">{page.cardsTitle}</h2>
+              <h2 className="sec-kicker">Details</h2>
+              <h3 className="h3">{page.cardsTitle}</h3>
             </div>
             <div className="cards-grid">
               {page.cards.map((card) => (
                 <article className="card" key={card.title}>
-                  <h3>
+                  <h4>
                     <span className="tick" aria-hidden="true">
                       ✓
                     </span>
                     {card.title}
-                  </h3>
+                  </h4>
                   <p>{card.body}</p>
                 </article>
               ))}
@@ -140,8 +140,8 @@ export default async function ToolPageView({ params }: PageProps) {
         <section className="section">
           <div className="wrap">
             <div className="section-head">
-              <p className="sec-kicker">Supported formats</p>
-              <h2 className="h2">What this tool can clean</h2>
+              <h2 className="sec-kicker">Supported formats</h2>
+              <h3 className="h3">What this tool can clean</h3>
             </div>
             <div className="table-wrap">
               <table className="formats">
@@ -171,8 +171,8 @@ export default async function ToolPageView({ params }: PageProps) {
         <section className="section">
           <div className="wrap">
             <div className="section-head">
-              <p className="sec-kicker">FAQ</p>
-              <h2 className="h2">Questions about {page.h1.toLowerCase()}</h2>
+              <h2 className="sec-kicker">FAQ</h2>
+              <h3 className="h3">Questions about {page.h1.toLowerCase()}</h3>
             </div>
             <div className="faq">
               {page.faq.map((item) => (
@@ -188,8 +188,8 @@ export default async function ToolPageView({ params }: PageProps) {
         <section className="section">
           <div className="wrap">
             <div className="section-head">
-              <p className="sec-kicker">Related</p>
-              <h2 className="h2">Other metadata tools</h2>
+              <h2 className="sec-kicker">Related</h2>
+              <h3 className="h3">Other metadata tools</h3>
             </div>
             <div className="related">
               {page.related.map((link) => (

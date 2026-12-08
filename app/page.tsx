@@ -104,11 +104,37 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="section" id="how-to">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 className="sec-kicker">How to remove metadata from an image in 3 steps</h2>
+              <h3 className="h3">Three steps. Nothing is uploaded. Nothing is re-encoded.</h3>
+              <p className="sec-sub">
+                Scan first, clean second. The order is the point — you decide what disappears from
+                the file, not a black box server.
+              </p>
+            </div>
+            <div className="cards-grid">
+              {HOME.steps.map((step, index) => (
+                <article className="card" key={step.title}>
+                  <h4>
+                    <span className="tick" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    {step.title}
+                  </h4>
+                  <p>{step.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="section" id="what-we-remove">
           <div className="wrap">
             <div className="section-head">
-              <p className="sec-kicker">What we remove</p>
-              <h2 className="h2">Six groups of hidden data, one pass</h2>
+              <h2 className="sec-kicker">What removing metadata from an image deletes</h2>
+              <h3 className="h3">Six groups of hidden data, one pass</h3>
               <p className="sec-sub">
                 Every field is listed with its readable value before anything is deleted, so you know
                 exactly what leaves the file.
@@ -117,12 +143,12 @@ export default function HomePage() {
             <div className="cards-grid">
               {HOME.cards.map((card) => (
                 <article className="card" key={card.title}>
-                  <h3>
+                  <h4>
                     <span className="tick" aria-hidden="true">
                       ✓
                     </span>
                     {card.title}
-                  </h3>
+                  </h4>
                   <p>{card.body}</p>
                 </article>
               ))}
@@ -133,8 +159,8 @@ export default function HomePage() {
         <section className="section" id="formats">
           <div className="wrap">
             <div className="section-head">
-              <p className="sec-kicker">Supported formats</p>
-              <h2 className="h2">Container-level removal, not a canvas round-trip</h2>
+              <h2 className="sec-kicker">Supported formats</h2>
+              <h3 className="h3">Remove metadata from image without re-encoding</h3>
               <p className="sec-sub">
                 Each format has its own stripper. None of them decode and re-encode your content.
               </p>
@@ -166,18 +192,37 @@ export default function HomePage() {
 
         <section className="section" id="why-local">
           <div className="wrap prose">
-            <p className="sec-kicker">Why local</p>
-            <h2 className="h2">A privacy tool you can verify</h2>
+            <h2 className="sec-kicker">Why local</h2>
+            <h3 className="h3">A privacy tool you can verify</h3>
             <p>{HOME.intro[0]}</p>
             <p>{HOME.intro[1]}</p>
+            <p>{HOME.intro[2]}</p>
+          </div>
+        </section>
+
+        <section className="section" id="platforms">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 className="sec-kicker">Which platforms strip metadata automatically</h2>
+              <h3 className="h3">Most do — the ones that matter do not</h3>
+              <p className="sec-sub">{HOME.platformsIntro}</p>
+            </div>
+            <div className="cards-grid">
+              {HOME.platforms.map((platform) => (
+                <article className="card" key={platform.title}>
+                  <h4>{platform.title}</h4>
+                  <p>{platform.body}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
         <section className="section" id="faq">
           <div className="wrap">
             <div className="section-head">
-              <p className="sec-kicker">FAQ</p>
-              <h2 className="h2">Questions people actually ask</h2>
+              <h2 className="sec-kicker">FAQ</h2>
+              <h3 className="h3">Questions people actually ask</h3>
             </div>
             <div className="faq">
               {HOME.faq.map((item) => (
@@ -193,8 +238,8 @@ export default function HomePage() {
         <section className="section" id="tools">
           <div className="wrap">
             <div className="section-head">
-              <p className="sec-kicker">More tools</p>
-              <h2 className="h2">Pick the page for your file type</h2>
+              <h2 className="sec-kicker">More tools</h2>
+              <h3 className="h3">Pick the page for your file type</h3>
             </div>
             <div className="related">
               {TOOL_PAGES.map((page) => (

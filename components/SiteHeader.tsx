@@ -6,6 +6,7 @@ const NAV = [
   { href: "/ai-metadata-remover/", label: "AI & C2PA" },
   { href: "/remove-metadata-from-pdf/", label: "PDF" },
   { href: "/remove-metadata-from-video/", label: "Video" },
+  { href: "/pricing/", label: "Pricing" },
 ];
 
 export default function SiteHeader({ active = "" }: { active?: string }) {

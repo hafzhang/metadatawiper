@@ -34,6 +34,17 @@ export interface ToolPage {
   cards: Card[];
   faq: Faq[];
   related: Related[];
+  heroImage?: { alt: string };
+}
+
+export interface SitePage {
+  slug: string;
+  title: string;
+  description: string;
+  h1: string;
+  lede: string;
+  body: string[];
+  faq?: Faq[];
 }
 
 export const FORMAT_ROWS: FormatRow[] = [
@@ -67,16 +78,63 @@ export const FORMAT_ROWS: FormatRow[] = [
 export const ACCEPT_NOTE = "JPG, PNG, WebP, MP4, MOV and PDF · up to your device memory";
 
 export const HOME = {
-  title: "Remove Metadata from Image Free — EXIF, GPS & AI Tags, No Upload",
+  title: "Remove Metadata from Image — Free, No Upload",
   description:
-    "Strip EXIF, GPS coordinates, camera details, timestamps and AI provenance from JPG, PNG, WebP, MP4 and PDF files. 100% in your browser — nothing is uploaded.",
-  h1: "Remove Metadata from Image",
+    "Browser-local metadata remover that strips EXIF, GPS coordinates, camera serial numbers, timestamps, XMP, IPTC and C2PA content credentials from JPG, PNG, WebP, MP4, MOV and PDF — without uploading a single byte.",
+  h1: "Remove metadata from image",
   lede:
     "See the GPS coordinates, camera serial number and AI provenance hidden inside your files — then erase them. Everything runs on your device; no file ever touches a server.",
   intro: [
     "Nearly every photo you send carries a passenger list you never wrote: the latitude and longitude where it was taken, the phone model, the second it was captured, and — for images made with generative tools — a signed C2PA manifest that names the model and sometimes the prompt. MetadataWiper reads those blocks in your browser, translates them into plain English, and writes a new file with the metadata segments removed.",
     "The pixels are never re-encoded. We splice the file container itself, which means zero quality loss, unchanged dimensions and an intact colour profile. Batch a folder, inspect every field, download a ZIP — no account, no upload, no size cap.",
+    "Here is the catch: most of your favourite platforms do strip metadata automatically — but only for files that pass through their servers. Everything else still carries it. Understanding where metadata gets stripped, and where it does not, is what makes the scan-first design worth the time.",
   ],
+  steps: [
+    {
+      title: "Drop, paste, or pick your file",
+      body:
+        "Click the drop zone, drag files in, or press Ctrl+V. Any JPG, PNG, WebP, MP4, MOV or PDF works. The tool reads the file through the browser File API — no upload, no queue, no waiting on a server.",
+    },
+    {
+      title: "Review every field before it goes",
+      body:
+        "Every group is expanded automatically: GPS coordinates, camera and lens model, body serial number, exact capture time, editing software, AI generation flags and any C2PA manifest. The report is shown in a human-readable form, not as hex. This is the moment you realise what the file has been saying about you.",
+    },
+    {
+      title: "Remove and download — one file or one ZIP",
+      body:
+        "Press Remove metadata. The cleaned file is written in memory, with metadata segments spliced out. Download individually or as a single archive. The original on disk stays untouched — delete it yourself if the metadata was sensitive.",
+    },
+  ] as Card[],
+  platformsIntro:
+    "Chat apps and social platforms have learned that leaking your GPS is bad for business, so they re-encode uploaded media and strip most metadata on the way in. Other tools do not. Which means the same photo can be safe on Instagram and still carry your serial number when attached to an email.",
+  platforms: [
+    {
+      title: "Chat apps — Telegram, Signal, iMessage, WhatsApp",
+      body:
+        "Most do a server-side re-encode, which strips EXIF and GPS. But the exact behaviour varies by platform, by media type and by whether you use 'send as document' instead of 'send as photo'. When in doubt, clean first.",
+    },
+    {
+      title: "Social platforms — Instagram, X, Bluesky, TikTok",
+      body:
+        "All of them strip EXIF and GPS on upload. That is why your phone's 'location' toggle matters less than you think — the platform will remove it anyway. AI provenance manifests are a newer edge case that is still being fought over.",
+    },
+    {
+      title: "Email and cloud storage — Gmail, Outlook, Drive, Dropbox",
+      body:
+        "None of these strip metadata. They carry the file verbatim. This is the single most common leak: a résumé PDF with Author set to your full name, or a contract whose Producer tag names your company. Clean it before attaching.",
+    },
+    {
+      title: "Marketplaces and forums",
+      body:
+        "Marketplaces vary — some strip, some do not. Forums usually attach files as-is. If you are posting photographs with people in them, the GPS block is usually worth removing even if you trust the platform.",
+    },
+    {
+      title: "Video conferencing — Zoom, Teams, Meet",
+      body:
+        "Screen recordings you share from your own device are rarely re-encoded by the conferencing app. If you record a clip and send it, that MP4 can still contain your device model and recording date.",
+    },
+  ] as Card[],
   cards: [
     {
       title: "GPS position",
@@ -137,9 +195,9 @@ export const TOOL_PAGES: ToolPage[] = [
   {
     slug: "metadata-remover",
     navLabel: "Batch",
-    title: "Metadata Remover — Erase EXIF, GPS & Document Info Locally",
+    title: "Metadata Remover — EXIF, GPS & C2PA Strip, No Upload",
     description:
-      "A browser-based metadata remover for photos, PDFs and videos. Batch-strip EXIF, GPS, document properties and C2PA manifests without uploading anything.",
+      "Batch metadata remover that strips EXIF, GPS coordinates, camera serial numbers, document Author/Producer, XMP and C2PA content credentials from photos, PDFs and videos — in your browser, without re-encoding.",
     h1: "Metadata Remover",
     lede:
       "One workflow for every file you actually send: photos, documents, screen recordings.",
@@ -218,9 +276,9 @@ export const TOOL_PAGES: ToolPage[] = [
   {
     slug: "ai-metadata-remover",
     navLabel: "AI & C2PA",
-    title: "AI Metadata Remover — Strip C2PA, DigitalSourceType & Generator Tags",
+    title: "AI Metadata Remover — Strip C2PA & AI Tags Free",
     description:
-      "Remove C2PA content credentials, IPTC DigitalSourceType flags, Stable Diffusion parameter chunks and generator fingerprints. Runs entirely in your browser.",
+      "AI metadata remover that strips C2PA manifests, DigitalSourceType flags and generator parameters — locally, without re-encoding. Removes Content Credentials from JPEG APP11, PNG caBX, WebP and MP4 uuid boxes.",
     h1: "AI Metadata Remover",
     lede:
       "Delete the provenance layer that generative tools attach to your files — manifest, flags and prompt text.",
@@ -299,9 +357,9 @@ export const TOOL_PAGES: ToolPage[] = [
   {
     slug: "remove-exif-data",
     navLabel: "EXIF",
-    title: "Remove EXIF Data from Photos — GPS, Camera & Timestamps",
+    title: "Remove EXIF Data — GPS, Camera & Timestamps, Lossless",
     description:
-      "Delete EXIF data from JPG, PNG and WebP: GPS coordinates, camera model, lens, serial number, capture time and editing software. Lossless and fully in-browser.",
+      "Remove EXIF data from JPG, PNG and WebP: GPS coordinates down to metres, camera model and serial number, exact capture timestamps, aperture/shutter/ISO, software and artist tags. Lossless, browser-local, no upload.",
     h1: "Remove EXIF Data",
     lede: "The coordinates, the camera, the serial number and the exact second — gone.",
     intro: [
@@ -389,9 +447,9 @@ export const TOOL_PAGES: ToolPage[] = [
   {
     slug: "exif-remover",
     navLabel: "Lossless",
-    title: "EXIF Remover — Lossless EXIF Stripping Without Re-encoding",
+    title: "EXIF Remover — Lossless Strip, No Re-encoding",
     description:
-      "Remove EXIF from JPEG, PNG and WebP without recompressing. Segment-level removal keeps the original quality, dimensions and colour profile intact.",
+      "Lossless EXIF remover for JPEG, PNG and WebP. Segment-level stripping of EXIF, XMP and C2PA without re-encoding: identical pixels, identical ICC profile, smaller size, no canvas round-trip.",
     h1: "EXIF Remover",
     lede: "Bit-level removal. Your photo is never decoded, never recompressed.",
     intro: [
@@ -471,7 +529,7 @@ export const TOOL_PAGES: ToolPage[] = [
     navLabel: "PDF",
     title: "Remove Metadata from PDF — Author, Producer & XMP",
     description:
-      "Strip the PDF Info dictionary and XMP metadata stream: author name, company, software producer, creation dates and revision history. Processed locally.",
+      "Remove metadata from PDF: Info dictionary (Author, full name, Producer/Creator software, company, dates, Subject, Keywords) and the XMP metadata stream that carries edit history. Browser-local, no upload, page content untouched.",
     h1: "Remove Metadata from PDF",
     lede: "Your name, your company and the tool that made the document — off the record.",
     intro: [
@@ -549,9 +607,9 @@ export const TOOL_PAGES: ToolPage[] = [
   {
     slug: "remove-metadata-from-video",
     navLabel: "Video",
-    title: "Remove Metadata from Video — MP4 & MOV, No Re-encoding",
+    title: "Remove Metadata from Video — MP4/MOV, No Re-encoding",
     description:
-      "Strip GPS, device, creation date and encoder tags from MP4 and MOV by neutralising the udta atom. No re-encoding, no quality loss, instant results.",
+      "Remove metadata from MP4 and MOV by neutralising the udta atom: GPS coordinates, device make and model, exact recording date, encoder, iTunes tags and C2PA uuid boxes. No re-encoding, instant, frames byte-identical.",
     h1: "Remove Metadata from Video",
     lede: "Neutralise the udta atom in seconds — the video stream is never touched.",
     intro: [
