@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": ".tmp",
+    "rootDir": "lib",
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "strict": false,
+    "lib": ["dom", "es2022"],
+    "types": []
+  },
+  "include": ["lib/strip/**/*.ts", "lib/zip.ts"]
+}

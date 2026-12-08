@@ -1,0 +1,24 @@
+{
+  "name": "metadatawiper",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node scripts/serve.cjs 4321",
+    "typecheck": "tsc --noEmit",
+    "test:strip": "tsc -p tsconfig.test.json && node scripts/verify-strip.cjs"
+  },
+  "dependencies": {
+    "next": "15.5.7",
+    "pdf-lib": "1.17.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/react": "19.0.2",
+    "@types/react-dom": "19.0.2",
+    "typescript": "5.7.2"
+  }
+}
