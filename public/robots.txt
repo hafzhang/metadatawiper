@@ -1,4 +1,16 @@
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: *
 Allow: /
 
-Sitemap: https://metadatawiper.com/sitemap.xml
+Sitemap: https://www.metadatawiper.com/sitemap.xml

@@ -6,6 +6,20 @@ export const metadata: Metadata = {
   description:
     "MetadataWiper does not upload your files, does not read their contents, and does not set cross-site tracking cookies. Here is exactly what runs in your browser.",
   alternates: { canonical: "/privacy/" },
+  openGraph: {
+    type: "website",
+    siteName: "MetadataWiper",
+    title: "Privacy — MetadataWiper collects nothing",
+    description:
+      "MetadataWiper does not upload your files, does not read their contents, and does not set cross-site tracking cookies.",
+    url: "/privacy/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy — MetadataWiper collects nothing",
+    description:
+      "MetadataWiper does not upload your files, does not read their contents, and does not set cross-site tracking cookies.",
+  },
 };
 
 const principles = [

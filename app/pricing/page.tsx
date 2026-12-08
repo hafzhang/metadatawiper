@@ -2,10 +2,24 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "Pricing — Free for any file, Pro for batch and API",
+  title: "Pricing — Free Files, Pro Batch & API",
   description:
     "Free tier for single files with no limits. Pro tier: batch processing for whole folders and a hosted API for integrations. Prices and scope.",
   alternates: { canonical: "/pricing/" },
+  openGraph: {
+    type: "website",
+    siteName: "MetadataWiper",
+    title: "Pricing — Free Files, Pro Batch & API",
+    description:
+      "Free tier for single files with no limits. Pro tier: batch processing for whole folders and a hosted API for integrations.",
+    url: "/pricing/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pricing — Free Files, Pro Batch & API",
+    description:
+      "Free tier for single files with no limits. Pro tier: batch processing for whole folders and a hosted API for integrations.",
+  },
 };
 
 const tiers = [
@@ -36,7 +50,7 @@ const tiers = [
       "Audit report CSV with before/after field counts",
       "Priority on new format support",
     ],
-    cta: { label: "Join the waitlist", href: "mailto:hello@metadatawiper.com" },
+    cta: { label: "Join the waitlist", href: "/waitlist/" },
     highlight: true,
   },
 ];

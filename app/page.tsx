@@ -10,9 +10,25 @@ export const metadata: Metadata = {
   description: HOME.description,
   alternates: { canonical: "/" },
   openGraph: {
+    type: "website",
+    siteName: "MetadataWiper",
     title: HOME.title,
     description: HOME.description,
     url: "/",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "MetadataWiper scan result: six metadata fields found in IMG_4821.jpg, erased locally with no upload",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME.title,
+    description: HOME.description,
+    images: ["/og.png"],
   },
 };
 

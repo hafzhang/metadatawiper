@@ -2,10 +2,24 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "About MetadataWiper — Why local metadata stripping exists",
+  title: "About — Why MetadataWiper never uploads",
   description:
     "Why we built MetadataWiper, how it stays honest about privacy, and how to verify yourself that nothing is uploaded.",
   alternates: { canonical: "/about/" },
+  openGraph: {
+    type: "website",
+    siteName: "MetadataWiper",
+    title: "About — Why MetadataWiper never uploads",
+    description:
+      "Why we built MetadataWiper, how it stays honest about privacy, and how to verify yourself that nothing is uploaded.",
+    url: "/about/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About — Why MetadataWiper never uploads",
+    description:
+      "Why we built MetadataWiper, how it stays honest about privacy, and how to verify yourself that nothing is uploaded.",
+  },
 };
 
 const body = [

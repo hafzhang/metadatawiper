@@ -1,4 +1,4 @@
-export const SITE_URL = "https://metadatawiper.com";
+export const SITE_URL = "https://www.metadatawiper.com";
 
 export interface Faq {
   q: string;
@@ -80,7 +80,7 @@ export const ACCEPT_NOTE = "JPG, PNG, WebP, MP4, MOV and PDF · up to your devic
 export const HOME = {
   title: "Remove Metadata from Image — Free, No Upload",
   description:
-    "Browser-local metadata remover that strips EXIF, GPS coordinates, camera serial numbers, timestamps, XMP, IPTC and C2PA content credentials from JPG, PNG, WebP, MP4, MOV and PDF — without uploading a single byte.",
+    "Strip EXIF, GPS, camera serial, XMP and C2PA from JPG, PNG, WebP, MP4 and PDF in your browser — no upload, no account, lossless.",
   h1: "Remove metadata from image",
   lede:
     "See the GPS coordinates, camera serial number and AI provenance hidden inside your files — then erase them. Everything runs on your device; no file ever touches a server.",

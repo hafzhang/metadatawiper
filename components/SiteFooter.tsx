@@ -17,11 +17,11 @@ const SITE = [
 ];
 
 const FORMATS = [
-  { label: "JPG / JPEG", href: "/remove-exif-data/" },
-  { label: "PNG", href: "/remove-exif-data/" },
-  { label: "WebP", href: "/exif-remover/" },
-  { label: "MP4 / MOV", href: "/remove-metadata-from-video/" },
-  { label: "PDF", href: "/remove-metadata-from-pdf/" },
+  { label: "Remove EXIF data (JPG / JPEG)", href: "/remove-exif-data/" },
+  { label: "Remove EXIF data (PNG)", href: "/remove-exif-data/" },
+  { label: "Lossless EXIF remover (WebP)", href: "/exif-remover/" },
+  { label: "Remove metadata from video (MP4 / MOV)", href: "/remove-metadata-from-video/" },
+  { label: "Remove metadata from PDF", href: "/remove-metadata-from-pdf/" },
 ];
 
 export default function SiteFooter() {
