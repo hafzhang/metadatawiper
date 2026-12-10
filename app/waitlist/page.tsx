@@ -3,35 +3,41 @@ import SiteHeader from "@/components/SiteHeader";
 import WaitlistForm from "@/components/WaitlistForm";
 
 export const metadata: Metadata = {
-  title: "Pro Waitlist — Batch & API Access",
+  title: "API Waitlist — Integrations, Later",
   description:
-    "Join the MetadataWiper Pro waitlist for folder batching, ZIP export and a hosted API endpoint. The free single-file tool stays free.",
+    "Be notified when the optional hosted API ships: a REST endpoint that runs the same strippers for automated pipelines. The browser tool stays free.",
   alternates: { canonical: "/waitlist/" },
   openGraph: {
     type: "website",
     siteName: "MetadataWiper",
-    title: "Pro Waitlist — Batch & API Access",
+    title: "API Waitlist — Integrations, Later",
     description:
-      "Folder batching, ZIP export and a hosted API endpoint. The free single-file tool stays free.",
+      "A REST endpoint for automated pipelines. Optional, and never required — everything in the browser stays free.",
     url: "/waitlist/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "API Waitlist — Integrations, Later",
+    description:
+      "A REST endpoint for automated pipelines. Optional, and never required — everything in the browser stays free.",
   },
 };
 
 const scope = [
   {
-    title: "Folder batching",
+    title: "Hosted endpoint",
     body:
-      "Queue a whole shoot instead of dropping files one at a time. Progress per file, then a single ZIP with cleaned names.",
+      "A REST call that takes a file and returns the cleaned file plus the same field report you see in the browser.",
   },
   {
-    title: "Hosted API",
+    title: "Same engine",
     body:
-      "A REST endpoint for pipelines that need to strip metadata server-side — same strippers, same field report, billed per call.",
+      "The API would wrap the identical strippers — same lossless removal, same format coverage, no second implementation.",
   },
   {
-    title: "Audit reports",
+    title: "For pipelines, not people",
     body:
-      "A CSV of every field removed, per file, so you can prove a batch was cleaned before it shipped.",
+      "Only useful where a browser cannot run: CI jobs, backend uploads, scheduled cleanups. If you can open this page, you do not need it.",
   },
 ];
 
@@ -44,12 +50,12 @@ export default function WaitlistPage() {
           <div className="wrap">
             <span className="eyebrow">
               <span className="dot" aria-hidden="true" />
-              pro · in development
+              api · not built yet
             </span>
-            <h1 className="h1">Join the Pro waitlist</h1>
+            <h1 className="h1">Join the API waitlist</h1>
             <p className="lede">
-              The free tool is not going anywhere. Pro is for the two things that need a server:
-              processing whole folders at once, and being called from a pipeline.
+              The tool itself is free and always will be, batch included. This list is only for the
+              optional hosted API — for pipelines that cannot run a browser.
             </p>
             <WaitlistForm />
           </div>
@@ -58,8 +64,8 @@ export default function WaitlistPage() {
         <section className="section">
           <div className="wrap">
             <div className="section-head">
-              <h2 className="sec-kicker">What Pro covers</h2>
-              <h3 className="h3">Batch and API only — never the core tool</h3>
+              <h2 className="sec-kicker">What the API would cover</h2>
+              <h3 className="h3">A server endpoint, nothing taken away</h3>
             </div>
             <div className="cards-grid">
               {scope.map((item) => (

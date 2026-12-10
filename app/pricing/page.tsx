@@ -2,23 +2,23 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "Pricing — Free Files, Pro Batch & API",
+  title: "Pricing — Everything Is Free",
   description:
-    "Free tier for single files with no limits. Pro tier: batch processing for whole folders and a hosted API for integrations. Prices and scope.",
+    "Everything is free: single files, whole folders, queue, progress and ZIP export, all in your browser. A hosted API comes later for integrations.",
   alternates: { canonical: "/pricing/" },
   openGraph: {
     type: "website",
     siteName: "MetadataWiper",
-    title: "Pricing — Free Files, Pro Batch & API",
+    title: "Pricing — Everything Is Free",
     description:
-      "Free tier for single files with no limits. Pro tier: batch processing for whole folders and a hosted API for integrations.",
+      "Single files or whole folders — queue, progress and ZIP export run in your browser, free. A hosted API comes later for integrations.",
     url: "/pricing/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pricing — Free Files, Pro Batch & API",
+    title: "Pricing — Everything Is Free",
     description:
-      "Free tier for single files with no limits. Pro tier: batch processing for whole folders and a hosted API for integrations.",
+      "Single files or whole folders — queue, progress and ZIP export run in your browser, free. A hosted API comes later.",
   },
 };
 
@@ -27,41 +27,41 @@ const tiers = [
     name: "Free",
     price: "$0",
     priceDetail: "forever",
-    blurb: "One file at a time. No account. No upload.",
+    blurb: "Everything. No account. No upload.",
     features: [
       "Any supported format: JPG, PNG, WebP, MP4, MOV, PDF",
+      "Whole folders in one pass — queue, progress, ZIP download",
       "Scan first — see every field before removal",
-      "Lossless container-level stripping",
-      "No account, no sign-up, no limits on the number of files",
+      "Lossless container-level stripping, never re-encoded",
+      "No account, no sign-up, no file limits",
       "All five tool pages (photos, AI/C2PA, PDF, video)",
     ],
     cta: { label: "Use the tool", href: "/" },
     highlight: false,
   },
   {
-    name: "Pro",
-    price: "$9",
-    priceDetail: "per month",
-    blurb: "Batch and API — for teams, freelancers and automations.",
+    name: "API",
+    price: "Later",
+    priceDetail: "for integrations",
+    blurb: "Optional, for pipelines. Never required to use the tool.",
     features: [
-      "Whole folders in one pass — queue, progress, ZIP download",
-      "Hosted API endpoint for integrations",
-      "Field-level selection coming soon (strip GPS, keep EXIF)",
-      "Audit report CSV with before/after field counts",
-      "Priority on new format support",
+      "Hosted REST endpoint for automated pipelines",
+      "Same strippers and field report as the free tool",
+      "For servers that cannot run a browser",
+      "In development — join the waitlist",
     ],
-    cta: { label: "Join the waitlist", href: "/waitlist/" },
+    cta: { label: "Join the API waitlist", href: "/waitlist/" },
     highlight: true,
   },
 ];
 
 const row = [
-  ["Stripping accuracy", "Lossless container-level for all five formats", "Same engine"],
-  ["Re-encoding", "Never — pixels are untouched", "Never"],
-  ["Field-level control", "All fields removed together", "Coming in v2"],
-  ["Batch processing", "One file at a time, unlimited", "Yes, queue + ZIP"],
-  ["API", "None", "Hosted REST endpoint"],
-  ["Account required", "No", "Yes (for billing)"],
+  ["Stripping accuracy", "Lossless, all five formats", "Same engine"],
+  ["Re-encoding", "Never — pixels untouched", "Never"],
+  ["Whole folders + ZIP", "Yes, in your browser", "Not needed"],
+  ["Field-level selection", "Coming in v2, free", "Same"],
+  ["Price", "$0, forever", "Per call, if it ships"],
+  ["Account required", "No", "Yes (billing only)"],
 ];
 
 export default function PricingPage() {
@@ -75,10 +75,32 @@ export default function PricingPage() {
               <span className="dot" aria-hidden="true" />
               pricing
             </span>
-            <h1 className="h1">Free for the tool. Pro for batch and API.</h1>
+            <h1 className="h1">Everything is free. Forever.</h1>
             <p className="lede">
-              Stripping metadata is free, private, and always will be. Pro is for the two things that
-              need infrastructure: processing whole folders at once and being called programmatically.
+              No tiers, no per-file limits, no card. Strip one image or a whole folder — the queue,
+              the progress bar and the ZIP export all run in your browser.
+            </p>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="wrap prose">
+            <h2 className="sec-kicker">Why it is free</h2>
+            <h3 className="h3">A privacy tool cannot charge for privacy</h3>
+            <p>
+              Charging for the stripping itself would mean the only way to use the tool is to hand
+              over an email, a payment method and a stable identity — the exact opposite of what
+              this site is supposed to stand for.
+            </p>
+            <p>
+              Batch is not an exception. Processing a folder is the same code as processing one file,
+              just called in a loop; the ZIP is written in the browser too. There is no server cost to
+              recover, so there is no reason to meter it.
+            </p>
+            <p>
+              The moment a feature needs a server, it stops being private. If a hosted API ever ships,
+              it will sit beside the free tool as an optional convenience — never as a gate in front
+              of it.
             </p>
           </div>
         </section>
@@ -106,10 +128,7 @@ export default function PricingPage() {
                       <li key={feature}>{feature}</li>
                     ))}
                   </ul>
-                  <a
-                    className={`btn ${tier.highlight ? "btn-accent" : ""}`}
-                    href={tier.cta.href}
-                  >
+                  <a className={`btn ${tier.highlight ? "btn-accent" : ""}`} href={tier.cta.href}>
                     {tier.cta.label}
                   </a>
                 </div>
@@ -122,7 +141,7 @@ export default function PricingPage() {
           <div className="wrap">
             <div className="section-head">
               <h2 className="sec-kicker">Side by side</h2>
-              <h3 className="h3">What you get in each tier</h3>
+              <h3 className="h3">What you get today, and what may come later</h3>
             </div>
             <div className="table-wrap">
               <table className="formats pricing-table">
@@ -130,15 +149,15 @@ export default function PricingPage() {
                   <tr>
                     <th>Feature</th>
                     <th>Free</th>
-                    <th>Pro</th>
+                    <th>API (later)</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {row.map(([feature, free, pro]) => (
+                  {row.map(([feature, free, api]) => (
                     <tr key={feature}>
                       <td>{feature}</td>
                       <td>{free}</td>
-                      <td>{pro}</td>
+                      <td>{api}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -149,22 +168,15 @@ export default function PricingPage() {
 
         <section className="section">
           <div className="wrap prose">
-            <h2 className="sec-kicker">Why the split</h2>
-            <h3 className="h3">A privacy tool cannot charge for privacy</h3>
+            <h2 className="sec-kicker">If the API ships</h2>
+            <h3 className="h3">What would actually cost money</h3>
             <p>
-              We will never charge for the core stripping feature. Doing so would mean the only way
-              to use the tool is to give us an email, a payment method and a stable identity — the
-              exact opposite of what this site is supposed to stand for.
+              A hosted REST endpoint has to run somewhere, and someone has to pay for that machine.
+              That is the only thing that could ever carry a price — and only for people who need it.
             </p>
             <p>
-              What <em>does</em> need infrastructure is a hosted API endpoint and queueing a folder
-              of 500 files into a single archive. Both of those require a server, both of those cost
-              money, and neither of them touches the privacy of the core tool.
-            </p>
-            <p>
-              If the split ever blurs — if we start needing a backend to do something that should
-              stay client-side — that is the moment to stop, not to add the feature and call it
-              Pro.
+              Nothing that runs in your browser is on that list: single files, whole folders, the
+              queue, the progress bar, the ZIP, the field report. Those stay free, without an account.
             </p>
           </div>
         </section>

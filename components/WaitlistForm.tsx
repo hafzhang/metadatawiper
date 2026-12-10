@@ -11,10 +11,10 @@ export default function WaitlistForm() {
     // Assembled at runtime so the address never appears as a static
     // mailto: in the HTML (which proxy layers rewrite into obfuscated links).
     const inbox = ["hello", "metadatawiper.com"].join("@");
-    const subject = encodeURIComponent("MetadataWiper Pro waitlist");
+    const subject = encodeURIComponent("MetadataWiper API waitlist");
     const body = encodeURIComponent(
-      `Please add me to the Pro waitlist.\n\nEmail: ${email || "(not provided)"}\n` +
-        "Interested in: batch folders, ZIP export, hosted API"
+      `Please add me to the API waitlist.\n\nEmail: ${email || "(not provided)"}\n` +
+        "Use case: automated pipeline / backend integration"
     );
     window.location.href = `mailto:${inbox}?subject=${subject}&body=${body}`;
     setOpened(true);
@@ -35,7 +35,7 @@ export default function WaitlistForm() {
         required
       />
       <button className="btn btn-accent" type="submit">
-        Join the waitlist
+        Join the API waitlist
       </button>
       <p className="waitlist-note">
         {opened
